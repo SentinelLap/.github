@@ -1,102 +1,173 @@
-# AgentPay Sentinel
+# StreamPay
 
-**Testing, monitoring, and reliability infrastructure for autonomous agent payments.**
+### Real-time payroll and token vesting, powered by Stellar.
+**StreamPay is an open-source payroll and payment streaming platform built on Stellar and Soroban.** It enables startups, DAOs, and distributed organizations to pay employees and contributors through programmable payment streams, allowing funds to vest progressively and recipients to withdraw what they have earned.
+We are building a more transparent and flexible approach to global payroll by combining blockchain-based payments, automated vesting, and practical payroll management tools.
 
-AgentPay Sentinel is an open-source developer platform for testing, monitoring, and improving the reliability of x402 payment workflows. It helps developers identify payment failures, duplicate transactions, expired authorizations, and spending-policy violations before they affect production systems.
+## The Problem We're Solving
+Traditional payroll systems are built around fixed payment cycles. Employees and contributors often have to wait until payday to access money they have already earned.
+For startups, DAOs, and globally distributed teams, managing payroll and token vesting introduces additional challenges:
+- **Delayed payments:** Contributors wait for scheduled payment dates instead of accessing earned funds progressively.
+- **Expensive transfers:** International payments involve intermediary fees, exchange-rate costs, and unnecessary delays.
+- **Manual vesting management:** Organizations rely on spreadsheets to track token allocations, vesting schedules, and employee departures.
+- **Limited transparency:** Employees cannot independently verify their accrued compensation or remaining vested balances.
+- **Complex payroll operations:** Paying multiple contributors requires repetitive transactions and manual financial record-keeping.
 
-As AI agents become capable of purchasing APIs, accessing paid services, and interacting with other autonomous systems, reliable payment infrastructure becomes increasingly important. AgentPay Sentinel provides tools to simulate payment scenarios, validate payment policies, monitor transaction activity, and maintain auditable payment records.
 
-## The Problem
+## Our Solution
+StreamPay transforms traditional payroll into programmable payment streams.
+Organizations deposit funds into Soroban smart contracts, which manage payment schedules and enforce vesting conditions. Contributors can monitor their streams and withdraw available funds without waiting for a conventional payday.
 
-Autonomous agents increasingly need to make payments without human intervention. However, payment workflows can encounter several problems:
+Our platform brings together three essential components:
+- **Smart Contracts:** Manage payment streams, token vesting, escrow, withdrawals, and cancellations directly on Stellar.
+- **Backend Infrastructure:** Handles wallet authentication, payroll processing, blockchain event indexing, organization management, and accounting reports.
+- **Web Application:** Provides the interface through which employers and contributors interact with the StreamPay ecosystem.
 
-- **Duplicate payments:** Network timeouts and automatic retries can cause the same payment to be submitted multiple times.
-- **Authorization failures:** Expired or invalid payment authorizations can interrupt automated workflows.
-- **Spending violations:** Agents may exceed predefined transaction or spending limits.
-- **Settlement failures:** Payments can become delayed, rejected, or remain in uncertain states.
-- **Limited visibility:** Developers often lack the tools to test payment failure scenarios and monitor the reliability of autonomous payment workflows.
+## Key Features
+### Continuous Payment Streaming
+Payments accumulate progressively over time, allowing contributors to withdraw vested funds whenever they choose.
 
-These issues make it difficult to deploy AI agents that can make payments safely and consistently.
+### Programmable Token Vesting
+Organizations can establish vesting schedules with configurable start dates, end dates, and cliffs.
 
-## The Solution
+### Batch Payroll
+Create up to 20 payment streams in a single Soroban transaction, simplifying payroll distribution across multiple contributors.
 
-AgentPay Sentinel provides a centralized environment where developers can test, monitor, and evaluate autonomous payment workflows.
+### Transparent Withdrawals
+Recipients can independently access and verify their available balances through on-chain contract operations.
 
-The platform focuses on identifying potential failures before deployment and providing visibility into payment activity after deployment.
+### Flexible Stream Management
+Support for stream cancellations, top-ups, and recipient transfers, with contract-enforced authorization rules.
 
-### Core Features
+### Wallet-Based Authentication
+Users authenticate through their Stellar wallets rather than traditional password-based authentication.
 
-- **Payment Simulation:** Simulate x402 payment requests and test different payment scenarios.
-- **Failure Testing:** Test network timeouts, expired authorizations, rejected payments, and facilitator failures.
-- **Duplicate Detection:** Identify repeated payment attempts and evaluate idempotency handling.
-- **Spending Policy Testing:** Define and validate transaction limits, daily budgets, and payment authorization rules.
-- **Payment Monitoring:** Track transaction states, settlement activity, and payment failures.
-- **Audit Logs and Reports:** Maintain transaction records and generate reports for testing results and payment activity.
+### Payroll Analytics and Reporting
+Organizations can monitor payment activity, track accrued compensation, and export accounting reports.
 
-## Technology Stack
+### Non-Custodial Architecture
+Employers authorize transactions through their wallets, and the backend does not hold user private keys or custody payment funds.
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript, Tailwind CSS |
-| Backend | Node.js, NestJS |
-| Database | PostgreSQL |
-| Queue and Caching | Redis, BullMQ |
-| Payment Protocol | x402 |
-| Blockchain Integration | Stellar, Soroban |
-| Testing | Vitest |
+---
 
-## Project Structure
+## How StreamPay Works
 
-AgentPay Sentinel follows a monorepo architecture that separates the application, backend services, and reusable packages while keeping development and integration within a single repository.
-
-```text
-agentpay-sentinel/
-│
-├── apps/
-│   ├── web/                    # React developer dashboard
-│   └── api/                    # Backend API and services
-│
-├── packages/
-│   ├── testing-engine/          # Payment simulation and testing
-│   ├── policy-engine/           # Spending and authorization policies
-│   ├── monitoring/              # Payment monitoring and event tracking
-│   ├── x402-adapter/            # x402 protocol integration
-│   ├── stellar-adapter/         # Stellar network integration
-│   ├── chaos-lab/               # Payment failure simulation
-│   ├── reporting/               # Test reports and audit utilities
-│   └── shared/                  # Shared types and utilities
-│
-├── contracts/
-│   └── soroban/                 # Soroban smart contracts, where needed
-│
-├── examples/                    # Integration examples
-├── docs/                        # Technical documentation
-├── tests/                       # Integration and end-to-end tests
-│
-├── package.json
-├── pnpm-workspace.yaml
-├── tsconfig.base.json
-├── .env.example
-├── .gitignore
-└── README.md
+```mermaid
+flowchart TD
+    A[Organization] --> B[Creates Payroll]
+    B --> C[Uploads Payroll CSV]
+    C --> D[Backend Validates Recipients]
+    D --> E[Builds Batch Transactions]
+    E --> F[Employer Signs with Stellar Wallet]
+    F --> G[Soroban Smart Contract]
+    G --> H[Funds Escrowed]
+    H --> I[Payments Vest Over Time]
+    I --> J[Contributor Withdraws Funds]
+    G --> K[Contract Events]
+    K --> L[Backend Indexer]
+    L --> M[Dashboards and Accounting Reports]
 ```
 
-## Stellar Integration
+The Soroban smart contract serves as the source of truth for payment streams. The backend indexes contract events and makes the information available to the web application for monitoring and reporting.
 
-AgentPay Sentinel uses Stellar as its initial blockchain integration, with support for testing and monitoring x402 payment workflows involving Stellar assets and Soroban-based functionality.
+---
 
-The architecture is designed to keep payment testing, policy validation, and monitoring independent of the underlying network, allowing additional x402-compatible networks to be integrated in the future.
+## Our Technology Stack
 
-## Project Goals
+We leverage the Stellar ecosystem and modern development technologies to build a reliable and accessible payment infrastructure.
 
-- Improve the reliability of autonomous payment workflows.
-- Help developers identify payment vulnerabilities before production.
-- Provide better visibility into agent payment activity.
-- Make spending-policy validation easier to implement and test.
-- Establish reusable developer tools for the x402 ecosystem.
+| Technology | Role |
+|---|---|
+| Stellar | Blockchain and payment infrastructure |
+| Soroban | Smart contract execution |
+| Rust | Smart contract development |
+| TypeScript | Backend and application development |
+| NestJS | Backend API framework |
+| Next.js | Web application |
+| PostgreSQL | Application and indexing database |
+| Prisma | Database ORM |
+| Stellar SDK | Wallet authentication and blockchain interaction |
+| Docker | Development and deployment infrastructure |
 
-## Project Status
+---
 
-**Early development.** AgentPay Sentinel is being developed as an open-source project. Features and integrations will be introduced incrementally.
+## Our Repositories
 
-## License
+StreamPay is organized into three core repositories, each responsible for a different part of the ecosystem.
+
+### 1. Smart Contracts
+
+**[`streampay-contracts`](https://github.com/streampay/streampay-contracts)**
+
+<badge color="success">Rust · Soroban</badge>
+
+The on-chain foundation of StreamPay.
+
+This repository contains the Soroban `stream` contract responsible for managing payment streams and enforcing vesting rules.
+
+Key responsibilities:
+
+- Create individual payment streams.
+- Process batch payroll transactions.
+- Calculate vested and withdrawable balances.
+- Enforce configurable vesting cliffs.
+- Handle withdrawals and stream cancellations.
+- Support stream top-ups and recipient transfers.
+- Emit events for backend indexing.
+
+### 2. Backend API
+
+The backend infrastructure connecting the web application to Stellar.
+Key responsibilities:
+
+- Wallet-based authentication.
+- Organization and membership management.
+- Payroll CSV imports and validation.
+- Unsigned batch transaction generation.
+- Soroban event indexing.
+- Stream and payroll analytics.
+- Accounting reports and exports.
+
+### 3. Web Application
+The user-facing application through which organizations and contributors interact with StreamPay.
+Its role includes:
+- Employer payroll management.
+- Contributor payment dashboards.
+- Stellar wallet connectivity.
+- Payroll transaction signing.
+- Stream monitoring and vesting information.
+- Payment history and balance visibility.
+
+---
+
+
+
+| Area | Contribution Opportunities |
+|---|---|
+| Soroban Development | Rust smart contracts, contract optimization, authorization, and security. |
+| Backend Engineering | API development, payroll processing, indexing, and database improvements. |
+| Frontend Engineering | Dashboard development, wallet integration, and user experience improvements. |
+| Testing | Unit tests, integration tests, contract testing, and edge-case validation. |
+| Documentation | Developer guides, API references, architecture documentation, and tutorials. |
+| Developer Experience | CI/CD improvements, tooling, and local development workflows. |
+
+Whether you are experienced with Rust and Soroban or interested in learning about Stellar development, there are opportunities to contribute.
+
+**Start here:**
+- Explore our repositories.
+- Check open issues and contribution guidelines.
+- Pick up a scoped issue.
+- Submit a pull request.
+- Participate in discussions and improve the ecosystem.
+
+---
+
+## Our Vision
+
+We believe money should move as freely as the people who earn it.
+
+Our vision is to make continuous payments and programmable compensation accessible to organizations of all sizes, enabling a future where salaries, contributor rewards, and token vesting are transparent, flexible, and built around the people receiving them.
+
+StreamPay is working toward a more accessible global payment infrastructure where earning and accessing money are no longer restricted by traditional payroll cycles.
+
+---
